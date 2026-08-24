@@ -226,9 +226,9 @@ def risk(diff: Any) -> str:
     if pd.isna(diff): return "无法判断"
     d = float(diff)
     if d <= -14: return "严重延期"
-    if d <= -1: return "较晚"
-    if d <= 14: return "准时"
-    if d <= 30: return "较早"
+    """if d <= -1: return "较晚"""""
+    if d <= 30: return "准时"
+    """if d <= 30: return "较早"""""
     return "严重过早"
 
 
