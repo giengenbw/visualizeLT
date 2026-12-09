@@ -1,6 +1,24 @@
-# Chassis Liefertermine Dashboard
+<p align="center">
+  <img src="assets/logo.png" alt="Chassis Liefertermine Dashboard" width="128" />
+</p>
 
-Local HTML dashboard for chassis delivery dates and SOP dates read from an Excel workbook.
+<h1 align="center">Chassis Liefertermine Dashboard</h1>
+
+<p align="center">Local HTML dashboard for chassis delivery dates and SOP dates read from an Excel workbook.</p>
+
+<p align="center">
+  <a href="#readme-en"><img alt="English" src="https://img.shields.io/badge/English-EN-0F766E?style=for-the-badge" /></a>
+  <a href="#readme-de"><img alt="Deutsch" src="https://img.shields.io/badge/Deutsch-DE-0F766E?style=for-the-badge" /></a>
+  <a href="#readme-zh"><img alt="中文" src="https://img.shields.io/badge/%E4%B8%AD%E6%96%87-ZH-0F766E?style=for-the-badge" /></a>
+</p>
+
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3-3776AB?style=flat-square&logo=python&logoColor=white" />
+  <img alt="version" src="https://img.shields.io/badge/version-V9-0F172A?style=flat-square" />
+  <img alt="status" src="https://img.shields.io/badge/status-internal-B45309?style=flat-square" />
+</p>
+
+<a id="readme-en"></a>
 
 ## English
 
@@ -91,6 +109,8 @@ py -3 -c "import plotly, pandas, openpyxl; print('OK')"
 - No licence file is in the repository. Do not add one without the organisation's approval.
 - The tool does not write back to SAP and does not change the source workbook.
 
+<a id="readme-de"></a>
+
 ## Deutsch
 
 ### Überblick
@@ -179,6 +199,8 @@ py -3 -c "import plotly, pandas, openpyxl; print('OK')"
 - Ausgeführt wird V9. Ältere Dateien dienen dem Vergleich und können bei Filtern und Risikoklassen abweichen.
 - Im Repository liegt keine Lizenzdatei. Ohne Freigabe der Organisation keine hinzufügen.
 - Das Werkzeug schreibt nicht nach SAP zurück und ändert die Quellarbeitsmappe nicht.
+
+<a id="readme-zh"></a>
 
 ## 中文
 
