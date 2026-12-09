@@ -290,3 +290,181 @@ py -3 -c "import plotly, pandas, openpyxl; print('OK')"
 - 应运行 V9。旧文件仅供对照，筛选和风险分级可能不一致。
 - 仓库中没有许可证文件。未经组织批准，不要自行添加。
 - 本工具不回写 SAP，也不修改源工作簿。
+
+---
+
+### 旧版中文详细说明（保留）
+
+## 中文
+
+### 1. 项目用途
+
+本程序使用 Python 读取本地 Excel 中的 Liefertermin 和 SOP 数据，并生成可在浏览器中打开的交互式 HTML 仪表板。源 Excel 采用只读方式打开，不会被修改，所有处理均在本机完成。
+
+主要功能：
+
+- 自动识别工作表、表头和真实数据范围
+- 兼容 PSP、Liefertermin、SOP、Hersteller 等不同字段名称
+- 避免读取因残留格式导致的约 104 万行空白区域
+- 默认分析未来 Liefertermin 或 Liefertermin 空白的项目
+- 可选择查看 `am Lager` 项目
+- 顶部全局筛选 Liefertermin、Bestellung/Beistellung 和 Differenz
+- KPI、图表和明细随筛选条件动态更新
+- 图表下钻：点击柱形、饼图扇区、散点或直方图区间后显示对应项目
+- 输出本地数据质量报告和运行日志
+
+### 2. 数据安全和 Git 上传规则
+
+以下内容**不得上传**到 Git：
+
+- Excel、CSV、PDF 或其他业务数据
+- 生成的 HTML 仪表板
+- 运行日志和错误日志
+- 备份文件和导出文件
+- 包含 PSP、Auftrag、Bestellung、FIN、Liefertermin、供应商或联系人信息的文件
+- 密码、Token、证书、密钥和本地配置
+
+本仓库提供的 `.gitignore` 已默认排除上述文件类型和常见业务文件名。
+
+每次上传前执行：
+
+```powershell
+git status --short
+git diff --cached
+```
+
+建议只添加通用源代码和文档：
+
+```powershell
+git add .gitignore README.md requirements.txt visualize_liefertermine_dashboard_v7_bilingual.py
+git status --short
+```
+
+如果敏感文件已经被 Git 跟踪，仅添加 `.gitignore` 不够。需要从 Git 索引中移除：
+
+```powershell
+git rm --cached "文件名.xlsx"
+git commit -m "Remove local business data from repository"
+```
+
+如果敏感文件已经推送到远程仓库，还需要清理 Git 历史。如果泄露的是密码、Token 或密钥，应立即作废并更换。
+
+### 3. 环境要求
+
+推荐环境：
+
+- Windows 10 或 Windows 11
+- Python 3.13
+- Microsoft Edge、Google Chrome 或其他现代浏览器
+
+安装依赖：
+
+```powershell
+py -3.13 -m pip install -r requirements.txt
+```
+
+建议始终使用 `python -m pip` 或 `py -3.13 -m pip`。这样可以确保依赖安装到实际运行脚本的 Python 环境中。
+
+检查 Python 路径：
+
+```powershell
+py -3.13 -c "import sys; print(sys.executable)"
+py -3.13 -m pip show plotly
+```
+
+你遇到的情况是：
+
+- `pip install plotly` 将 Plotly 安装到了 Python 3.13
+- 第一次运行却明确调用了 `python3.12.exe`
+- 因此 Python 3.12 找不到 Python 3.13 环境中的 Plotly
+
+使用 `py -3.13` 后程序正常运行，说明代码和 Plotly 本身没有问题，问题来自 Python 解释器不一致。
+
+### 4. 安装
+
+```powershell
+cd C:\visualizeLT
+py -3.13 -m pip install -r requirements.txt
+```
+
+也可以使用独立虚拟环境：
+
+```powershell
+cd C:\visualizeLT
+py -3.13 -m venv .venv
+.\ .venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### 5. 运行
+
+推荐运行中德双语版本：
+
+```powershell
+py -3.13 .\visualize_liefertermine_dashboard_v7_bilingual.py `
+  ".\Liefertermine Fahrgestelle gesamt_updated.xlsx"
+```
+
+使用虚拟环境时：
+
+```powershell
+python .\visualize_liefertermine_dashboard_v7_bilingual.py `
+  ".\Liefertermine Fahrgestelle gesamt_updated.xlsx"
+```
+
+程序默认生成：
+
+- `Liefertermine_Dashboard.html`
+- `dashboard_data_quality.xlsx`
+- `dashboard_run.log`
+
+这些文件都已由 `.gitignore` 排除，不会被正常加入 Git。
+
+只生成、不自动打开浏览器：
+
+```powershell
+py -3.13 .\visualize_liefertermine_dashboard_v7_bilingual.py `
+  ".\Liefertermine Fahrgestelle gesamt_updated.xlsx" `
+  --no-open
+```
+
+指定输出路径：
+
+```powershell
+py -3.13 .\visualize_liefertermine_dashboard_v7_bilingual.py `
+  ".\Liefertermine Fahrgestelle gesamt_updated.xlsx" `
+  --html ".\Liefertermine_Dashboard.html" `
+  --quality ".\dashboard_data_quality.xlsx" `
+  --log ".\dashboard_run.log"
+```
+
+### 6. `No module named 'plotly'` 的解决方法
+
+安装依赖和运行脚本必须使用同一个 Python 版本：
+
+```powershell
+py -3.13 -m pip install plotly pandas openpyxl xlsxwriter
+py -3.13 .\visualize_liefertermine_dashboard_v7_bilingual.py
+```
+
+检查环境：
+
+```powershell
+py -0p
+py -3.13 -c "import sys; print(sys.executable)"
+py -3.13 -c "import plotly, pandas, openpyxl; print('OK')"
+```
+
+不要混用：
+
+```powershell
+pip install plotly
+C:\...\python3.12.exe script.py
+```
+
+因为 `pip` 可能属于 Python 3.13，而脚本却由 Python 3.12 执行。
+
+### 7. 本地 HTML 说明
+
+生成的 HTML 内嵌了数据和 Plotly 组件，不需要读取外部 JSON，不需要启动本地服务器，也不需要连接互联网。可以直接通过浏览器打开本地 `file:///` 路径。
